@@ -1,0 +1,36 @@
+{
+  "type": "HYBRID_MOBILE_BASE",
+  "body_parts": {
+    "arms": {
+      "right": {
+        "type": "JOINT_POSITION",
+        "input_max": 1,
+        "input_min": -1,
+        "output_max": 0.05,
+        "output_min": -0.05,
+        "input_type": "delta",
+        "kp": 150,
+        "damping_ratio": 1,
+        "impedance_mode": "fixed",
+        "kp_limits": [0, 300],
+        "damping_ratio_limits": [0, 10],
+        "qpos_limits": [
+          [-2.8973, -1.7628, -2.8973, -3.0718, -2.8973, -0.0175, -2.8973],
+          [2.8973, 1.7628, 2.8973, -0.0698, 2.8973, 3.7525, 2.8973]
+        ],
+        "interpolation": null,
+        "ramp_ratio": 0.2,
+        "gripper": { "type": "GRIP" }
+      }
+    },
+    "torso": {
+      "type": "JOINT_POSITION",
+      "interpolation": null,
+      "kp": 2000
+    },
+    "base": {
+      "type": "JOINT_VELOCITY",
+      "interpolation": null
+    }
+  }
+}

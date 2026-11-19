@@ -1,0 +1,16 @@
+name: 3step_cooking_prep
+seed: 0
+scene_name: 3step_cooking_prep_scene
+commands:
+- action: move
+  object: potato
+  relation: in
+  target: pot
+- action: move
+  object: corn
+  relation: left_of
+  target: pot
+- action: move
+  object: lemon
+  relation: right_of
+  target: pot

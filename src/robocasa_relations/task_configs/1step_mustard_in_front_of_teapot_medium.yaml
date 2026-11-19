@@ -1,0 +1,8 @@
+name: 1step_mustard_in_front_of_teapot_medium
+seed: 0
+scene_name: 1step_mustard_in_front_of_teapot_medium_scene
+commands:
+- action: move
+  object: mustard
+  relation: in_front_of
+  target: teapot

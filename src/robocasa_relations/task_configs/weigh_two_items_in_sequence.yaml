@@ -1,0 +1,7 @@
+name: weigh_two_items_in_sequence
+seed: 0
+scene_name: weighing_scale_scene
+commands:
+  - {action: move, object: boxed_drink, relation: "on", target: digital_scale}
+  - {action: move, object: boxed_drink, relation: right_of, target: digital_scale}
+  - {action: move, object: can, relation: "on", target: digital_scale}

@@ -1,0 +1,12 @@
+name: 2step_drink_front_can_right_jug_medium
+seed: 0
+scene_name: 2step_drink_front_can_right_jug_medium_scene
+commands:
+- action: move
+  object: boxed_drink
+  relation: in_front_of
+  target: jug
+- action: move
+  object: can
+  relation: right_of
+  target: jug

@@ -1,0 +1,7 @@
+name: route_snacks_into_basket
+seed: 0
+scene_name: snack_basket_scene
+commands:
+  - {action: move, object: first_can, relation: in, target: basket}
+  - {action: move, object: second_can, relation: in_front_of, target: basket}
+  - {action: move, object: third_can, relation: in, target: basket}

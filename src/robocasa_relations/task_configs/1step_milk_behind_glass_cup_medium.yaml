@@ -1,0 +1,8 @@
+name: 1step_milk_behind_glass_cup_medium
+seed: 0
+scene_name: 1step_milk_behind_glass_cup_medium_scene
+commands:
+- action: move
+  object: milk
+  relation: behind
+  target: glass_cup

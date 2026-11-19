@@ -1,0 +1,8 @@
+name: 1step_can_behind_cup_medium
+seed: 0
+scene_name: 1step_can_behind_cup_medium_scene
+commands:
+- action: move
+  object: can
+  relation: behind
+  target: cup

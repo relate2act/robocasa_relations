@@ -1,0 +1,7 @@
+name: sort_groceries_with_bowl
+seed: 0
+scene_name: grocery_bowl_scene
+commands:
+  - {action: move, object: can, relation: in, target: bowl}
+  - {action: move, object: canned_food, relation: right_of, target: bowl}
+  - {action: move, object: boxed_drink, relation: in_front_of, target: bowl}

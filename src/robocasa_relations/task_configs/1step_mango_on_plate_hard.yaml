@@ -1,0 +1,8 @@
+name: 1step_mango_on_plate_hard
+seed: 0
+scene_name: 1step_mango_on_plate_hard_scene
+commands:
+- action: move
+  object: mango
+  relation: 'on'
+  target: plate

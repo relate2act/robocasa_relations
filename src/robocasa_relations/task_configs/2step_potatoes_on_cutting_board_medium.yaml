@@ -1,0 +1,12 @@
+name: 2step_potatoes_on_cutting_board_medium
+seed: 0
+scene_name: 2step_potatoes_on_cutting_board_medium_scene
+commands:
+- action: move
+  object: potato
+  relation: 'on'
+  target: cutting_board
+- action: move
+  object: sweet_potato
+  relation: 'on'
+  target: cutting_board

@@ -1,0 +1,16 @@
+name: bc_three_stage_then_pack
+seed: 0
+scene_name: diverse_stage_groceries_scene
+commands:
+- action: move
+  object: can
+  relation: left_of
+  target: bowl
+- action: move
+  object: can
+  relation: in
+  target: bowl
+- action: move
+  object: canned_food
+  relation: right_of
+  target: bowl

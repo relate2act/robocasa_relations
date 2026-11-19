@@ -1,0 +1,6 @@
+name: bc_two_groceries
+seed: 0
+scene_name: grocery_bowl_scene
+commands:
+  - {action: move, object: can, relation: in, target: bowl}
+  - {action: move, object: canned_food, relation: right_of, target: bowl}

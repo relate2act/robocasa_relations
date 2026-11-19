@@ -1,0 +1,8 @@
+name: 1step_ketchup_behind_mug_easy
+seed: 0
+scene_name: 1step_ketchup_behind_mug_easy_scene
+commands:
+- action: move
+  object: ketchup
+  relation: behind
+  target: mug

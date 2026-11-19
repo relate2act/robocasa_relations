@@ -1,0 +1,12 @@
+name: 2step_lemon_corn_in_pot_hard
+seed: 0
+scene_name: 2step_lemon_corn_in_pot_hard_scene
+commands:
+- action: move
+  object: lemon
+  relation: in
+  target: pot
+- action: move
+  object: corn
+  relation: in
+  target: pot

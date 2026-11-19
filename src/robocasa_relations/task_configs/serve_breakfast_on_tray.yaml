@@ -1,0 +1,7 @@
+name: serve_breakfast_on_tray
+seed: 0
+scene_name: breakfast_tray_scene
+commands:
+  - {action: move, object: jam, relation: left_of, target: tray}
+  - {action: move, object: canned_food, relation: right_of, target: tray}
+  - {action: move, object: breakfast_can, relation: "on", target: tray}

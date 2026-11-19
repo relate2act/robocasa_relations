@@ -1,0 +1,10 @@
+name: mobile_mid_bagel_in_bowl
+seed: 0
+scene_name: mobile_grocery_midstation
+commands:
+  - action: navigate
+    fixture: stack_08_island_group_1_1
+  - action: move
+    object: bagel
+    relation: in
+    target: bowl

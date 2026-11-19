@@ -1,0 +1,6 @@
+name: bc_two_pantry
+seed: 0
+scene_name: pantry_tupperware_scene
+commands:
+  - {action: move, object: bottled_drink, relation: in, target: tupperware}
+  - {action: move, object: ketchup, relation: left_of, target: tupperware}

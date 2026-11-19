@@ -1,0 +1,24 @@
+name: bc_layout_diversity
+tasks:
+- task: bc_two_more_grocery
+  tier: core
+- task: bc_two_more_pantry
+  tier: core
+- task: bc_two_more_breakfast
+  tier: core
+- task: bc_two_more_scale
+  tier: core
+- task: bc_two_more_relocated_target
+  tier: core
+- task: bc_three_grocery_route
+  tier: core
+- task: bc_three_stage_then_pack
+  tier: core
+- task: bc_three_pantry_arrange
+  tier: core
+- task: bc_three_breakfast_arrange
+  tier: core
+- task: bc_three_scale_sequence
+  tier: core
+- task: bc_three_snack_arrange
+  tier: core

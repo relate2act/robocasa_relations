@@ -1,0 +1,137 @@
+seed: null
+device: keyboard
+renderer: mjviewer
+render_camera: null
+show_walls: false
+scene:
+  environment: ConfiguredKitchen
+  layout_id: 48
+  style_id: 41
+robot:
+  type: PandaOmron
+  base_fixture: island_island_group_1
+  start_joints:
+  - -0.085558
+  - 0.231276
+  - -0.066809
+  - -1.315765
+  - 0.015312
+  - 1.546556
+  - 0.530547
+  controller: null
+  control_freq: 20
+workspace:
+  fixture: island_island_group_1
+  forward_range:
+  - 0.3048
+  - 0.7874
+  lateral_range:
+  - -1.5
+  - -0.6
+  margin: 0.03
+cameras:
+  width: 640
+  height: 480
+  depth: true
+  placements:
+  - name: target_left
+    fixture: null
+    position:
+    - 1.35
+    - -3.88
+    - 1.48
+    look_at:
+    - 1.72
+    - -2.83
+    - 0.98
+    fovy: 55
+    roll: 0
+  - name: target_right
+    fixture: null
+    position:
+    - 1.35
+    - -1.8
+    - 1.48
+    look_at:
+    - 1.72
+    - -2.83
+    - 0.98
+    fovy: 55
+    roll: 0
+  - name: route_overview
+    fixture: null
+    position:
+    - 0.15
+    - -3.4
+    - 1.8
+    look_at:
+    - 1.8
+    - -3.35
+    - 0.95
+    fovy: 65
+    roll: 0
+objects:
+- name: can
+  type: can
+  style: 1
+  placement:
+    type: absolute
+    absolute_position:
+    - 1.65
+    - -2.9
+    - 0.92
+    absolute_quat:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+- name: bagel
+  type: bagel
+  style: 1
+  placement:
+    type: relation
+    relative_to: can
+    relation:
+      type: right
+      distance_range:
+      - 0.12
+      - 0.14
+      orthogonal_jitter_range:
+      - -0.015
+      - 0.015
+- name: boxed_drink
+  type: boxed_drink
+  style: 1
+  placement:
+    type: relation
+    relative_to: can
+    relation:
+      type: behind
+      distance_range:
+      - 0.18
+      - 0.2
+      orthogonal_jitter_range:
+      - -0.06
+      - 0.06
+- name: bowl
+  type: bowl
+  style: 1
+  placement:
+    type: relation
+    relative_to: bagel
+    relation:
+      type: in_front_of
+      distance_range:
+      - 0.07
+      - 0.09
+- name: canned_food
+  type: canned_food
+  style: 1
+  placement:
+    type: relation
+    relative_to: boxed_drink
+    relation:
+      type: right
+      distance_range:
+      - 0.03
+      - 0.07

@@ -1,0 +1,16 @@
+name: bc_three_snack_arrange
+seed: 0
+scene_name: diverse_snacks_scene
+commands:
+- action: move
+  object: first_can
+  relation: in
+  target: basket
+- action: move
+  object: second_can
+  relation: left_of
+  target: basket
+- action: move
+  object: third_can
+  relation: right_of
+  target: basket

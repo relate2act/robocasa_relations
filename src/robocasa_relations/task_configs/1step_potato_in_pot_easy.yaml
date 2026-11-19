@@ -1,0 +1,8 @@
+name: 1step_potato_in_pot_easy
+seed: 0
+scene_name: 1step_potato_in_pot_easy_scene
+commands:
+- action: move
+  object: potato
+  relation: in
+  target: pot

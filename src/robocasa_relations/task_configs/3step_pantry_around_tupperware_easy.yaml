@@ -1,0 +1,16 @@
+name: 3step_pantry_around_tupperware_easy
+seed: 0
+scene_name: 3step_pantry_around_tupperware_easy_scene
+commands:
+- action: move
+  object: canned_food
+  relation: in
+  target: tupperware
+- action: move
+  object: jam
+  relation: left_of
+  target: tupperware
+- action: move
+  object: jar
+  relation: right_of
+  target: tupperware

@@ -1,0 +1,16 @@
+name: 3step_apple_place_setting
+seed: 0
+scene_name: 3step_apple_place_setting_scene
+commands:
+- action: move
+  object: apple
+  relation: 'on'
+  target: plate
+- action: move
+  object: boxed_drink
+  relation: left_of
+  target: plate
+- action: move
+  object: can
+  relation: right_of
+  target: plate

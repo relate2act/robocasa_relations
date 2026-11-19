@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robocasa_relations"
+version = "0.1.0"
+description = "RoboCasa relationship benchmark: task families, scripted-oracle collection, evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+# robocasa and robosuite are installed separately from pinned checkouts (README): robocasa pins
+# lerobot==0.3.3, which conflicts with 0.4.4. Pins by commit (environment_guard.py enforces them):
+# robocasa 4f8a298 (v1.0), robosuite 5ce6643f (v1.5.2 + 13 public commits); the robosuite pin
+# below is the version string.
+dependencies = [
+  "robosuite==1.5.2",
+  "mujoco==3.3.1",
+  "lerobot==0.4.4",
+  "numpy==2.2.5",
+  "scipy==1.15.3",
+  "numba==0.61.2",
+  "h5py",
+  "lxml",
+  "termcolor",
+  "opencv-python",
+  "pyyaml",
+  "pillow",
+  "imageio",
+  "pyarrow",
+  "tqdm",
+  "gymnasium",
+]
+
+[project.urls]
+# The one place that names the public repository and the Hub dataset id.
+Repository = "https://github.com/daniekpo/robocasa_relations-public"
+Dataset = "https://huggingface.co/datasets/daniekpo/Robocasa-Relations"
+
+[project.optional-dependencies]
+motion-planning = ["ompl==2.0.1"]
+dev = ["pytest", "ruff", "mkdocs-material"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+robocasa_relations = [
+  "scene_configs/*.yaml",
+  "task_configs/*.yaml",
+  "task_suites/*.yaml",
+  "controllers/*.json",
+  "examples/authoring/*.yaml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+# Code blocks in the Markdown docs are illustrations laid out for reading.
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

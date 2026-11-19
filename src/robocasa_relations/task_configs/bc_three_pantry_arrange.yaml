@@ -1,0 +1,16 @@
+name: bc_three_pantry_arrange
+seed: 0
+scene_name: diverse_pantry_arrange_scene
+commands:
+- action: move
+  object: canned_food
+  relation: in
+  target: tupperware
+- action: move
+  object: bottled_drink
+  relation: right_of
+  target: tupperware
+- action: move
+  object: boxed_drink
+  relation: left_of
+  target: tupperware
