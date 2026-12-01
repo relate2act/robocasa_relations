@@ -1,0 +1,828 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A benchmark of language-specified spatial relations for a mobile manipulator in many kitchens">
+      
+      
+      
+      
+        <link rel="prev" href="../data_format/">
+      
+      
+        <link rel="next" href="../collection/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Replay and depth - RoboCasa-Relations</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#replay-and-depth" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="RoboCasa-Relations" class="md-header__button md-logo" aria-label="RoboCasa-Relations" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RoboCasa-Relations
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Replay and depth
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RoboCasa-Relations" class="md-nav__button md-logo" aria-label="RoboCasa-Relations" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RoboCasa-Relations
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../splits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Splits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data_format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay and depth
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay and depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depth-units-near-and-far" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Depth: units, near and far
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parity-with-the-published-video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parity with the published video
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../task_counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-task counts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depth-units-near-and-far" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Depth: units, near and far
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parity-with-the-published-video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parity with the published video
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="replay-and-depth">Replay and depth<a class="headerlink" href="#replay-and-depth" title="Permanent link">&para;</a></h1>
+<p>The published videos hold only the front camera and no depth. Every episode stores the full
+MuJoCo state of every frame (<code>states.npz</code>) and the scene model (<code>model.xml.gz</code>), so any camera,
+at any resolution, with metric depth, can be re-rendered afterwards. <code>scripts/replay_episode.py</code>
+does this in plain MuJoCo; it imports neither robosuite, robocasa nor the <code>robocasa_relations</code>
+package.</p>
+<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Python 3.10 or newer with <code>mujoco</code>, <code>numpy</code>, <code>pandas</code>, <code>Pillow</code> and <code>av</code> (pyav). Tested with
+  mujoco 3.3.1, the version the data were recorded with (use the same minor version).</li>
+<li>robosuite and RoboCasa installed at the pinned commits, with the RoboCasa kitchen assets
+  downloaded (code repository README). The model xml names its meshes and textures as
+  <code>$PKG_ROOT/&lt;package&gt;/models/assets/...</code>, where <code>&lt;package&gt;</code> is <code>robosuite</code> or <code>robocasa</code> and
+  <code>$PKG_ROOT</code> is a placeholder for the directory that contains the package (it is not an environment
+  variable and is never expanded by MuJoCo). <code>--asset-root auto</code> resolves it to the installed
+  packages (found without importing them), <code>--asset-root robocasa=DIR</code> and
+  <code>--asset-root robosuite=DIR</code> to given package directories (the directories that contain
+  <code>models/assets</code>); without <code>--asset-root</code> the model does not load. No environment script is needed.</li>
+<li>An OpenGL context: <code>MUJOCO_GL=egl</code> on a node with a GPU (<code>MUJOCO_EGL_DEVICE_ID</code> picks the card).</li>
+</ul>
+<pre><code class="language-text">env -u PYTHONPATH MUJOCO_GL=egl python scripts/replay_episode.py \
+    &lt;dataset root&gt;/base/val 3 \
+    --camera side_low --width 640 --height 480 --frames 0:400:10 \
+    --out out/ --rgb-png --depth-png --asset-root auto
+</code></pre>
+<p>Arguments: the dataset directory (<code>&lt;root&gt;/&lt;family&gt;/&lt;split&gt;</code>), the <code>episode_index</code>, <code>--camera</code>
+(<code>robot_and_counter</code>, <code>side_low</code>, <code>robot_left</code>, <code>robot_right</code>, <code>robot0_eye_in_hand</code>), <code>--width</code>
+and <code>--height</code>, <code>--frames start:stop[:step]</code> (frame indices of the episode, stop exclusive),
+<code>--out</code> with <code>--rgb-png</code> and/or <code>--depth-png</code>, <code>--asset-root</code>, and <code>--verify</code>.</p>
+<h2 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Loads <code>model.xml.gz</code> and <code>camera_calibration.npz</code>. The scene cameras are not in the xml, so the
+   script inserts a fixed <code>&lt;camera&gt;</code> for each calibrated one. <code>camera_to_world</code> is in the OpenCV
+   convention (x right, y down, z forward); MuJoCo cameras look along -z with +y up, so the rotation is
+   multiplied by <code>diag(1, -1, -1)</code>. The vertical field of view is <code>2 atan(cy / fy)</code> from the
+   intrinsics, which is how the original cameras were defined. The wrist camera <code>robot0_eye_in_hand</code>
+   is in the model and moves with the hand.</li>
+<li>For each requested frame <code>t</code>, sets <code>time</code>, <code>qpos</code> and <code>qvel</code> from row <code>t</code> of <code>states</code> and runs
+   <code>mj_forward</code>. The states array has one row more than the video (row <code>T</code> is the final state);
+   frame <code>t</code> of the video is row <code>t</code>.</li>
+<li>Renders RGB (uint8) with the collision geoms hidden (geom group 0), as the collection renderer
+   did, and, if asked, metric depth.</li>
+</ol>
+<h2 id="depth-units-near-and-far">Depth: units, near and far<a class="headerlink" href="#depth-units-near-and-far" title="Permanent link">&para;</a></h2>
+<p>MuJoCo's renderer returns depth in <strong>metres along the camera's optical axis</strong> (the z coordinate
+in the camera frame, not the distance along the pixel ray). The conversion from the OpenGL depth
+buffer uses the clipping planes</p>
+<ul>
+<li><code>znear = model.vis.map.znear * model.stat.extent</code> (about 0.029 to 0.031 m in these scenes),</li>
+<li><code>zfar = model.vis.map.zfar * model.stat.extent</code> (about 1,400 to 1,550 m),</li>
+</ul>
+<p>which the script prints. Pixels at or beyond <code>zfar</code> (nothing hit) are set to 0. The depth PNGs are
+<strong>16-bit, one channel, millimetres</strong> (<code>round(depth_m * 1000)</code>, saturating at 65.535 m, 0 = no
+surface); read them back with <code>np.array(Image.open(path)).astype(np.float32) / 1000</code>. To project a
+pixel <code>(u, v)</code> with depth <code>z</code> into the camera frame use the pinhole intrinsics at the rendered
+size (<code>camera_calibration.npz</code> holds them at 640x480; halve them for 320x240):
+<code>x = (u - cx) z / fx</code>, <code>y = (v - cy) z / fy</code>, then <code>camera_to_world</code> (OpenCV axes).
+Typical values for the front and side cameras are 0.9 to 2.5 m.</p>
+<h2 id="parity-with-the-published-video">Parity with the published video<a class="headerlink" href="#parity-with-the-published-video" title="Permanent link">&para;</a></h2>
+<p><code>--verify</code> renders the published camera (<code>robot_and_counter</code>) at 320x240 and compares each frame
+with the decoded published video. On three episodes from three groups (<code>base/val</code> 0,
+<code>composition/composition</code> 3, <code>order/train</code> task <code>2step_lemon_corn_in_pot_medium__order_10</code> demo 0; frames 0 to 600 every 75 to 100) the mean PSNR was
+32.5, 32.1 and 32.0 dB. The geometry matches exactly; the
+remaining difference is the lossy h264 encoding of the published video.</p>
+<h2 id="cost">Cost<a class="headerlink" href="#cost" title="Permanent link">&para;</a></h2>
+<p>Measured on one RTX A5000 (EGL, one process), steady state after the first frame:</p>
+<table>
+<thead>
+<tr>
+<th>Per frame</th>
+<th>320x240</th>
+<th>640x480</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>set state (<code>mj_forward</code>)</td>
+<td>1.7 ms</td>
+<td>1.9 ms</td>
+</tr>
+<tr>
+<td>render RGB + depth</td>
+<td>2.0 ms</td>
+<td>3.5 ms</td>
+</tr>
+<tr>
+<td>total</td>
+<td>about 3.7 ms</td>
+<td>about 5.4 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The 4.59 M frames of the whole dataset therefore take about 5 h (320x240) or 7 h (640x480) of one
+GPU process per camera; the 6,358 episodes parallelise trivially across processes and GPUs. Writing PNGs
+adds the encoding time.</p>
+<p>Disk, as 16-bit depth PNG (measured on 25 frames of one episode; the dataset has 722 frames per
+episode on average):</p>
+<table>
+<thead>
+<tr>
+<th>Per camera</th>
+<th>per frame</th>
+<th>per episode (722 frames)</th>
+<th>whole dataset (4.59 M frames)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>depth 320x240</td>
+<td>15 kB</td>
+<td>11 MB</td>
+<td>69 GB</td>
+</tr>
+<tr>
+<td>depth 640x480</td>
+<td>41 kB</td>
+<td>30 MB</td>
+<td>190 GB</td>
+</tr>
+<tr>
+<td>RGB 320x240 (PNG, for comparison)</td>
+<td>107 kB</td>
+<td>77 MB</td>
+<td>495 GB</td>
+</tr>
+<tr>
+<td>RGB 640x480 (PNG, for comparison)</td>
+<td>375 kB</td>
+<td>271 MB</td>
+<td>1.7 TB</td>
+</tr>
+</tbody>
+</table>
+<p>Store RGB as video, not PNG, if you keep it at all. Depth compresses well because it is smooth;
+cropping to the counter region or writing every second frame halves the size again.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

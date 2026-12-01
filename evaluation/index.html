@@ -1,0 +1,989 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A benchmark of language-specified spatial relations for a mobile manipulator in many kitchens">
+      
+      
+      
+      
+        <link rel="prev" href="../collection/">
+      
+      
+        <link rel="next" href="../task_counts/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Evaluation - RoboCasa-Relations</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#evaluation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="RoboCasa-Relations" class="md-header__button md-logo" aria-label="RoboCasa-Relations" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RoboCasa-Relations
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Evaluation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RoboCasa-Relations" class="md-nav__button md-logo" aria-label="RoboCasa-Relations" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RoboCasa-Relations
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../splits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Splits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data_format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay and depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is measured
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-policy-receives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a policy receives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trials-per-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trials per split
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-a-policy-on-the-trials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running a policy on the trials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-splits-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the splits test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tables-a-complete-report-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables a complete report contains
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../task_counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-task counts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is measured
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-policy-receives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a policy receives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trials-per-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trials per split
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-a-policy-on-the-trials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running a policy on the trials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-splits-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the splits test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tables-a-complete-report-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables a complete report contains
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="evaluation">Evaluation<a class="headerlink" href="#evaluation" title="Permanent link">&para;</a></h1>
+<p>This page is the protocol the benchmark was designed for. No policy results are reported here;
+the tables below show what a complete report contains.</p>
+<h2 id="what-is-measured">What is measured<a class="headerlink" href="#what-is-measured" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Trials.</strong> For each split, a policy is run from the stored initial state of every scene of
+  that split (<code>states.npz</code> row 0 with <code>model.xml.gz</code>, see <a href="../replay/">Replay and depth</a>). Each base
+  split has up to 550 scenes (55 tasks x 10); the published numbers per group are in
+  <a href="../splits/">Splits</a>. Failed scenes are not evaluated.</li>
+<li><strong>Horizon.</strong> A trial ends as soon as every command has been completed in order, and otherwise
+  after 3,200 control steps (160 s at 20 Hz).</li>
+<li><strong>Success.</strong> A trial succeeds when every command has been completed in order within the horizon;
+  otherwise it fails. A completed command stays completed: it does not have to hold when a later
+  command completes.</li>
+<li><strong>Completed in order.</strong> Commands are scored one at a time, first to last
+  (<code>policy_evaluation.CommandChecker</code>). After every control step the checker looks at the active
+  command only. The command needs, in this order: (1) its source object is grasped
+  (<code>oracles.pick_place.is_object_grasped</code>); (2) the gripper is commanded open (channel 7 of the native
+  action, negative) and the source is no longer held; (3) its relation holds. Only then does the next
+  command become active. A relation reached while the object is still carried does not count, and an
+  object released away from its target does not complete the command. The directional relations are
+  checked in the robot frame of the episode start with <code>relations.relation_holds</code>, tolerance 0.025 m;
+  <code>in</code> and <code>on</code> with the oracle's receptacle check (<code>check_obj_in_receptacle</code>). The grasp, release and
+  completion step of every command are recorded.</li>
+<li><strong>Subtask success.</strong> The fraction of commands that were completed in order.</li>
+<li><strong>Breakdowns.</strong> By split, by horizon length (1, 2, 3 and 4 commands), and by relation
+  (<code>in</code>, <code>on</code>, <code>left_of</code>, <code>right_of</code>, <code>behind</code>, <code>in_front_of</code>, scored on the commands that use it).</li>
+<li><strong>Seeds.</strong> Report the mean and standard deviation over three training seeds per method; the
+  evaluation scenes and their initial states are fixed, so the only randomness in a number is the
+  training seed (and the policy's own sampling, seeded per trial from the trial table, see below).</li>
+<li><strong>Budgets.</strong> Report the number of training updates of every method; a budget curve (success at
+  regular update intervals) makes methods with different training lengths comparable.</li>
+</ul>
+<h2 id="what-a-policy-receives">What a policy receives<a class="headerlink" href="#what-a-policy-receives" title="Permanent link">&para;</a></h2>
+<p>A policy is given the command list (object, relation, target of each command, in order) and may use
+the robot state and the observations the simulator provides during a trial: the front camera (the
+published view), the other cameras of the rig, depth, and per-object points, either the simulator's
+surface points (as stored in <code>surface_point_tracks.npz</code> for training) or points produced from the
+camera images. The training data offer the same observations through the published video and replay.
+State in a report which inputs each method receives; methods compared in one table should receive
+the same inputs.</p>
+<p>For image-based object points, use the front camera at 640x480 (re-render the training data at that
+size with the replay script): the 320x240 published video is small for reliable detection in the
+first frame. A trial in which no
+object can be found in the first frame counts as a failed trial; a crashed run is repeated, not
+scored.</p>
+<h2 id="trials-per-split">Trials per split<a class="headerlink" href="#trials-per-split" title="Permanent link">&para;</a></h2>
+<p>One trial per scene of the split, in a fixed order: <code>test_id</code> 549, <code>test_style</code> 544, <code>test_layout</code> 543,
+<code>test_both</code> 541, composition 160. The order split runs every held-out order of a task on that task's
+<code>test_id</code> scenes: 41 held-out orders over 15 tasks, 406 trials.</p>
+<p>The trials are published as tables, <code>&lt;dataset root&gt;/trials/&lt;split&gt;.jsonl</code> (<code>test_id</code>, <code>test_style</code>,
+<code>test_layout</code>, <code>test_both</code>, <code>order</code>, <code>composition</code>), one JSON row per trial in the fixed order:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trial</code></td>
+<td>the trial's name, unique within the split</td>
+</tr>
+<tr>
+<td><code>group</code>, <code>episode_index</code></td>
+<td>the episode whose stored scene the trial starts from</td>
+</tr>
+<tr>
+<td><code>task</code>, <code>stem</code>, <code>demo</code>, <code>layout</code>, <code>style</code></td>
+<td>the episode's task, scene and kitchen</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>the held-out command order (digits of the original command indices), <code>order</code> split only</td>
+</tr>
+<tr>
+<td><code>commands</code></td>
+<td>the commands in the order they are judged</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>the trial's seed</td>
+</tr>
+<tr>
+<td><code>scene_sha256</code></td>
+<td>SHA-256 of the episode's <code>scene.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>An evaluator seeds the policy's own sampling with <code>seed</code> plus its inference seed and reads <code>seed</code> from
+the table; it never derives a seed from a trial name.</p>
+<h2 id="running-a-policy-on-the-trials">Running a policy on the trials<a class="headerlink" href="#running-a-policy-on-the-trials" title="Permanent link">&para;</a></h2>
+<p><code>python -m robocasa_relations.trial_evaluation</code> (code repository, needs the <code>robocasa_relations</code>
+package with the pinned robosuite and RoboCasa) runs a policy on every trial of a split:</p>
+<pre><code class="language-text">python -m robocasa_relations.trial_evaluation --root &lt;dataset root&gt; --split test_id \
+    --policy my_package.my_module:MyPolicy --checkpoint model.pt \
+    --output results/ --inference-seed 0 --asset-root auto
+</code></pre>
+<p>For each trial it builds the episode's scene from the stored initial state (<code>model.xml.gz</code> with its
+<code>$PKG_ROOT/&lt;package&gt;/models/assets/...</code> paths resolved to the local packages by <code>--asset-root</code>,
+and row 0 of <code>states.npz</code>), calls the
+policy once per control step and scores with the checker above (<code>CommandChecker</code>: grasp, release,
+relation, in order), until every command is completed or after 3,200 steps. The policy is a class
+named as <code>module:Class</code>:</p>
+<pre><code class="language-python">class MyPolicy:
+    def __init__(self, checkpoint: str | None) -&gt; None: ...
+    def reset(self, trial: dict, seed: int) -&gt; None: ...        # a trial table row; seed = table seed + inference seed
+    def act(self, observation: dict[str, np.ndarray]) -&gt; np.ndarray: ...  # (13,) native joint-position action
+</code></pre>
+<p><code>observation</code> holds the robot state (<code>robot0_*</code> keys) and the pose of every scene object
+(<code>&lt;object&gt;_pos</code>, <code>&lt;object&gt;_quat</code>); the action has the layout of <code>action_joint</code> in the frame table.
+Results: <code>results/&lt;split&gt;/&lt;trial&gt;.json</code> per trial (success, subtask fraction, grasp, release and
+completion step of every command, final relations; an existing file is skipped, so a rerun
+resumes) and <code>results/&lt;split&gt;/summary.json</code> (trials, successes, success rate and subtask success,
+overall and per command count). <code>--trials NAME ...</code> restricts a run to some trials.</p>
+<p><code>robocasa_relations.trial_evaluation:ReplayPolicy</code> replays the recorded actions of each trial's
+episode. On <code>test_id</code> it succeeds (the demonstrations complete their commands in order); judged in a
+held-out order (<code>order</code> split) the same replay fails. The evaluator itself gives no camera images;
+an image-based policy renders them from the simulator state (see <a href="../replay/">Replay and depth</a>).</p>
+<h2 id="what-the-splits-test">What the splits test<a class="headerlink" href="#what-the-splits-test" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Split</th>
+<th>Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_id</code></td>
+<td>new object placements in seen kitchens and styles</td>
+</tr>
+<tr>
+<td><code>test_style</code></td>
+<td>unseen textures and object styles in seen kitchens</td>
+</tr>
+<tr>
+<td><code>test_layout</code></td>
+<td>unseen kitchens (layouts 2, 4, 7) with seen styles</td>
+</tr>
+<tr>
+<td><code>test_both</code></td>
+<td>unseen kitchens and unseen styles</td>
+</tr>
+<tr>
+<td>order (held out)</td>
+<td>a seen task whose command list is permuted: the policy is run on the original task's scenes and must complete the permuted command list in that order, with no demonstrations for that order; 41 held-out orders over 15 base tasks</td>
+</tr>
+<tr>
+<td>composition</td>
+<td>an (object, relation, destination) triple that never occurs in training while each element does; 16 tests</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tables-a-complete-report-contains">Tables a complete report contains<a class="headerlink" href="#tables-a-complete-report-contains" title="Permanent link">&para;</a></h2>
+<p>Success rate, mean and standard deviation over the three training seeds, per method at its main budget:</p>
+<table>
+<thead>
+<tr>
+<th>Split</th>
+<th>1-step</th>
+<th>2-step</th>
+<th>3-step</th>
+<th>4-step</th>
+<th>All</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_id</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>test_style</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>test_layout</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>test_both</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>order (held out)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>composition</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Relation</th>
+<th><code>test_id</code></th>
+<th><code>test_style</code></th>
+<th><code>test_layout</code></th>
+<th><code>test_both</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>left_of</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>right_of</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>behind</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>in_front_of</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

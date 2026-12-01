@@ -1,0 +1,948 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A benchmark of language-specified spatial relations for a mobile manipulator in many kitchens">
+      
+      
+      
+      
+        <link rel="prev" href="../splits/">
+      
+      
+        <link rel="next" href="../replay/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Data format - RoboCasa-Relations</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#data-format" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="RoboCasa-Relations" class="md-header__button md-logo" aria-label="RoboCasa-Relations" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RoboCasa-Relations
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Data format
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RoboCasa-Relations" class="md-nav__button md-logo" aria-label="RoboCasa-Relations" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RoboCasa-Relations
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../splits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Splits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data format
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#frame-table-parquet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frame table (parquet)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-episode-files-extrasepisode_nnnnnn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-episode files: extras/episode_NNNNNN/
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-camera-rig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The camera rig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-a-published-episode-to-its-manifest-row-and-seed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a published episode to its manifest row and seed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known gaps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay and depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../task_counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-task counts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#frame-table-parquet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frame table (parquet)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-episode-files-extrasepisode_nnnnnn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-episode files: extras/episode_NNNNNN/
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-camera-rig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The camera rig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-a-published-episode-to-its-manifest-row-and-seed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a published episode to its manifest row and seed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known gaps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="data-format">Data format<a class="headerlink" href="#data-format" title="Permanent link">&para;</a></h1>
+<p>The published data live in one directory tree of 11 LeRobot v3 datasets. Nothing here needs the
+<code>robocasa_relations</code> package: everything is parquet, mp4, npz, gzip and json.</p>
+<pre><code class="language-text">&lt;dataset root&gt;/                       the directory that holds the groups
+  trials/&lt;split&gt;.jsonl                evaluation trial tables (see Evaluation)
+  provenance.json                     robosuite, RoboCasa and dataset code commits
+  &lt;family&gt;/&lt;split&gt;/                   one LeRobot v3 dataset per group (11 groups)
+    meta/info.json                    features, fps (20), totals, file patterns
+    meta/tasks.parquet                one row per episode: the scene stem as LeRobot task string, task_index
+    meta/episodes/chunk-000/file-000.parquet   per-episode length and video timestamps
+    meta/stats.json                   LeRobot feature statistics
+    meta/manifest.jsonl               one row per episode: task, split, layout, style, seed, stem
+    data/chunk-000/file-NNN.parquet   the frame table (all episodes, appended in publish order)
+    videos/observation.images.robot_and_counter/chunk-000/file-NNN.mp4
+    extras/episode_NNNNNN/            per-episode files (see below)
+</code></pre>
+<p>The groups and their sizes are listed in <a href="../splits/">Splits</a>. Episodes are appended in publish
+order, not task order; use <code>meta/manifest.jsonl</code> (below) to find an episode by task or stem.</p>
+<h2 id="frame-table-parquet">Frame table (parquet)<a class="headerlink" href="#frame-table-parquet" title="Permanent link">&para;</a></h2>
+<p>One row per frame at 20 Hz. Rows of the same <code>episode_index</code> are consecutive. The row at frame <code>t</code>
+holds the observation before action <code>t</code> (<code>frame_alignment = observation_t_action_t</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>dtype, shape</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>observation.state</code></td>
+<td>float32, 39</td>
+<td>robot proprioception, concatenated in this order: <code>robot0_joint_pos</code> (7, rad), <code>robot0_joint_vel</code> (7), <code>robot0_eef_pos</code> (3, m), <code>robot0_eef_quat</code> (4, xyzw), <code>robot0_gripper_qpos</code> (2), <code>robot0_gripper_qvel</code> (2), <code>robot0_base_pos</code> (3, m), <code>robot0_base_quat</code> (4, xyzw), <code>robot0_base_to_eef_pos</code> (3, m), <code>robot0_base_to_eef_quat</code> (4, xyzw). Positions are MuJoCo world metres unless named <code>base_to_eef</code> (robot base frame)</td>
+</tr>
+<tr>
+<td><code>observation.eef_pose_world</code></td>
+<td>float64, 7</td>
+<td>gripper site pose at frame <code>t</code>: <code>x y z qx qy qz qw</code>, world frame, metres</td>
+</tr>
+<tr>
+<td><code>observation.robot0_eef_quat_site</code></td>
+<td>float64, 4</td>
+<td>site orientation at frame <code>t</code>, xyzw</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>float64, 8</td>
+<td>the successor site pose (frame <code>t+1</code>): <code>x y z qx qy qz qw</code> in the world frame, then the gripper command (+1 closed, -1 open)</td>
+</tr>
+<tr>
+<td><code>action_relative</code></td>
+<td>float64, 8</td>
+<td><code>inv(world_site_pose_t) @ world_site_pose_t+1</code>: translation in the site frame of <code>t</code>, quaternion xyzw, then the gripper command</td>
+</tr>
+<tr>
+<td><code>action_joint</code></td>
+<td>float32, 13</td>
+<td>the native controller action executed at frame <code>t</code> (joint-position controller): right arm 0..7, gripper 7, base 8..11, torso 11, base mode 12..13</td>
+</tr>
+<tr>
+<td><code>annotation.command_index</code></td>
+<td>int64</td>
+<td>index of the command being executed (0-based)</td>
+</tr>
+<tr>
+<td><code>annotation.active_command</code></td>
+<td>string</td>
+<td>e.g. <code>move(apple, on, plate)</code></td>
+</tr>
+<tr>
+<td><code>next.reward</code></td>
+<td>float32</td>
+<td>1.0 on the frame where a command completes (the last command also sets <code>next.done</code>), else 0</td>
+</tr>
+<tr>
+<td><code>next.done</code></td>
+<td>bool</td>
+<td>true on the last frame</td>
+</tr>
+<tr>
+<td><code>timestamp</code>, <code>frame_index</code>, <code>episode_index</code>, <code>index</code>, <code>task_index</code></td>
+<td></td>
+<td>LeRobot bookkeeping; <code>timestamp = frame_index / 20</code></td>
+</tr>
+</tbody>
+</table>
+<p>The LeRobot <code>task</code> of an episode (<code>meta/tasks.parquet</code>, returned as <code>task</code> by <code>LeRobotDataset</code>) is its
+scene stem, for example <code>1step_apple_in_basket_easy__d050</code>, not a language instruction. The
+commands are in <code>annotation.active_command</code> per frame and in <code>extras/episode_*/task.json</code>.</p>
+<p>Conventions: world frame = the MuJoCo world of the kitchen (right-handed, metres, z up); all
+quaternions are xyzw; angles in radians. Depth is <strong>not</strong> stored in the frame table or the video
+(<code>schema.json: depth_stored false</code>); replay it (see <a href="../replay/">Replay and depth</a>).
+The variable-length object state of the raw recordings (<code>observation.object_state</code>,
+<code>observation.environment_state</code>) is not in the frame table; the object poses are in
+<code>extras/episode_*/object_poses.npz</code>.</p>
+<h2 id="video">Video<a class="headerlink" href="#video" title="Permanent link">&para;</a></h2>
+<p><code>observation.images.robot_and_counter</code>: the front camera, 320x240 RGB, 20 fps, h264 (yuv420p), re-rendered
+from the recorded simulator states. LeRobot v3 concatenates episodes into <code>file-NNN.mp4</code>; the
+start and end of each episode inside the file are <code>videos/observation.images.robot_and_counter/from_timestamp</code>
+and <code>.../to_timestamp</code> in <code>meta/episodes/.../file-NNN.parquet</code> (seconds; <code>from_timestamp * 20</code> is
+the first frame index). Decode with pyav; the torchcodec backend needs ffmpeg libraries that are
+not installed on every machine (<code>video_backend="pyav"</code> in <code>LeRobotDataset</code>).</p>
+<h2 id="per-episode-files-extrasepisode_nnnnnn">Per-episode files: <code>extras/episode_NNNNNN/</code><a class="headerlink" href="#per-episode-files-extrasepisode_nnnnnn" title="Permanent link">&para;</a></h2>
+<p><code>NNNNNN</code> is the dataset's <code>episode_index</code>. With <code>T</code> frames in the frame table:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>states.npz</code></td>
+<td>key <code>states</code>, float64, shape <code>(T+1, 1+nq+nv)</code>: the MuJoCo state <code>[time, qpos, qvel]</code> of the whole scene before every action, plus the final state. Row <code>t</code> goes with frame <code>t</code>; row <code>T</code> is the state after the last action. This is the file that makes replay possible</td>
+</tr>
+<tr>
+<td><code>model.xml.gz</code></td>
+<td>the gzipped MJCF of the episode's scene (robot, kitchen, objects), whose asset paths read <code>$PKG_ROOT/&lt;package&gt;/models/assets/...</code> for <code>&lt;package&gt;</code> robosuite or robocasa (<code>$PKG_ROOT</code> is a placeholder for the directory that contains the package; <code>--asset-root</code> resolves it to a local installation, see <a href="../replay/">Replay and depth</a>). It contains the wrist camera <code>robot0_eye_in_hand</code> but not the scene cameras</td>
+</tr>
+<tr>
+<td><code>camera_calibration.npz</code></td>
+<td>per camera <code>&lt;name&gt;.intrinsics</code> (float64, 3x3 pinhole matrix at the raw 640x480 size, <code>fx = fy</code>, <code>cx = 320</code>, <code>cy = 240</code>) and <code>&lt;name&gt;.camera_to_world</code> (float64, 4x4, OpenCV convention: x right, y down, z forward, world metres). Halve fx, fy, cx, cy for 320x240. Names: <code>robot_left</code>, <code>robot_right</code>, <code>robot_and_counter</code>, <code>side_low</code>, <code>robot0_eye_in_hand</code> (the wrist entry is the pose at the start; the camera moves with the hand)</td>
+</tr>
+<tr>
+<td><code>object_poses.npz</code></td>
+<td>one key per scene object (<code>apple</code>, <code>plate</code>, ...), float32, shape <code>(T, 7)</code>: <code>x y z qx qy qz qw</code> in the world frame at each frame</td>
+</tr>
+<tr>
+<td><code>scene.json</code></td>
+<td>the scene configuration used to build the episode: layout and style ids, robot (base fixture and <code>base_offset</code>, start joints), workspace box, cameras (<code>placements</code> in the island frame, raw 640x480), objects (type, style, placement) and the <code>seed</code> of the accepted attempt</td>
+</tr>
+<tr>
+<td><code>task.json</code></td>
+<td>the commands (<code>action</code>, <code>object</code>, <code>relation</code>, <code>target</code>), the stem name and the manifest seed</td>
+</tr>
+<tr>
+<td><code>episode.json</code></td>
+<td><code>num_frames</code>, <code>seed</code> and <code>metadata</code>: attempt index, <code>code_commit</code> of the collector, initial object positions and robot base pose in the world frame, planner metrics (<code>motion_metrics</code>), <code>placement_resamples</code>, <code>scene_build_seconds</code></td>
+</tr>
+<tr>
+<td><code>schema.json</code></td>
+<td>the layouts of the state vectors and the action definitions above, units, the frame-alignment rule</td>
+</tr>
+<tr>
+<td><code>scene_graph_gt.json</code>, <code>scene_graph_symbolic.json</code></td>
+<td>relation graphs (<code>nodes</code>, <code>edges</code> of <code>{source, relation, target}</code>) at the start, after each command and at the end (<code>simulator_state_index</code>, <code>completed_command_index</code>)</td>
+</tr>
+<tr>
+<td><code>scene_graph_steps.json</code>, <code>scene_graph_steps.npz</code></td>
+<td>per-state relation labels: <code>masks</code>, uint8, <code>(T+1, N, N)</code> for the <code>N</code> objects in <code>object_names</code>; entry <code>[t, i, j]</code> is a bit set over <code>relation_bits</code> (<code>in</code> 1, <code>on</code> 2, <code>left_of</code> 4, <code>right_of</code> 8, <code>in_front_of</code> 16, <code>behind</code> 32) for "object i relation object j", computed with the oracle predicate in the robot frame at the episode start, tolerance 0.025 m</td>
+</tr>
+<tr>
+<td><code>surface_point_tracks.json</code>, <code>surface_point_tracks.npz</code></td>
+<td>128 surface points per object: <code>local_points</code> <code>(N, 128, 3)</code> in the object's root frame, <code>world_points</code> <code>(T+1, N, 128, 3)</code> world metres, <code>root_poses_wxyz</code> <code>(T+1, N, 7)</code> (position then quaternion wxyz)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-camera-rig">The camera rig<a class="headerlink" href="#the-camera-rig" title="Permanent link">&para;</a></h2>
+<p>Five cameras exist in every scene; the four scene cameras are fixed in the island frame, the wrist
+camera moves with the hand. The placements below are the island-frame numbers of layout 12 as
+stored in <code>scene.json</code> (metres; <code>x</code> along the island's long axis, <code>y</code> across it with the robot at
+the near edge facing +y, <code>z</code> up from the floor; the counter top is at z = 0.92); they differ a
+little per layout with the island size and the robot's base offset, and <code>camera_calibration.npz</code>
+has the exact world pose of every episode. All were rendered at 640x480 during collection.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Role</th>
+<th>Placement (layout 12)</th>
+<th>fovy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>robot_and_counter</code></td>
+<td>front camera, <strong>published</strong> at 320x240</td>
+<td>across the island from the robot, 1.27 m high, looking back at the robot and the counter</td>
+<td>36 deg</td>
+</tr>
+<tr>
+<td><code>side_low</code> ("camera A")</td>
+<td>second view, replayable</td>
+<td>on the robot's right, 1.36 m high, looking across the counter (mirrored to the left on layout 29)</td>
+<td>45 deg</td>
+</tr>
+<tr>
+<td><code>robot_left</code></td>
+<td>detection camera, replayable</td>
+<td>1.0 m to the robot's left, just above the counter top (z = 0.98)</td>
+<td>38 deg</td>
+</tr>
+<tr>
+<td><code>robot_right</code></td>
+<td>detection camera, replayable</td>
+<td>1.0 m to the robot's right, just above the counter top</td>
+<td>38 deg</td>
+</tr>
+<tr>
+<td><code>robot0_eye_in_hand</code></td>
+<td>wrist camera, replayable</td>
+<td>on the gripper hand</td>
+<td>75 deg</td>
+</tr>
+</tbody>
+</table>
+<p>Everything except <code>robot_and_counter</code> is not in the published videos but is reproduced exactly by
+replaying <code>states.npz</code> (see <a href="../replay/">Replay and depth</a>); the collector's detection step used
+<code>robot_left</code>, <code>robot_right</code> and <code>robot_and_counter</code>.</p>
+<h2 id="from-a-published-episode-to-its-manifest-row-and-seed">From a published episode to its manifest row and seed<a class="headerlink" href="#from-a-published-episode-to-its-manifest-row-and-seed" title="Permanent link">&para;</a></h2>
+<p><code>meta/manifest.jsonl</code> has one JSON row per episode in the dataset's order:</p>
+<pre><code class="language-json">{&quot;episode_index&quot;: 0, &quot;task&quot;: &quot;2step_lemon_corn_in_pot_easy__order_10&quot;, &quot;demo&quot;: 50,
+ &quot;family&quot;: &quot;order&quot;, &quot;split&quot;: &quot;val&quot;, &quot;layout&quot;: 12, &quot;style&quot;: 33, &quot;seed&quot;: 2062050,
+ &quot;stem&quot;: &quot;2step_lemon_corn_in_pot_easy__order_10__d050&quot;,
+ &quot;island_fixture&quot;: &quot;island_island_group&quot;, &quot;objects&quot;: [&quot;pot&quot;, &quot;lemon&quot;, &quot;corn&quot;],
+ &quot;placement_resamples&quot;: {}}
+</code></pre>
+<p><code>stem</code> is the unique scene id; <code>layout</code> and <code>style</code> are the scene's RoboCasa layout and style ids
+(the same values as <code>scene.layout_id</code> and <code>scene.style_id</code> of <code>extras/episode_*/scene.json</code>; the
+stored values define the scene and are never re-drawn); <code>seed</code> is the manifest seed of the scene.
+A scene is collected in attempts; attempt <code>k</code> uses <code>seed + k * 1,000,000</code>. The seed of the accepted attempt is
+<code>extras/episode_*/scene.json: seed</code>, so <code>(scene seed - manifest seed) / 1,000,000</code> is the number of
+failed attempts before it.</p>
+<h2 id="known-gaps">Known gaps<a class="headerlink" href="#known-gaps" title="Permanent link">&para;</a></h2>
+<p>Short version (details and reasons in <a href="../collection/">Collection</a>):</p>
+<ul>
+<li>Depth, the extra camera videos and the variable-length object state are not in the published
+  frame table or videos.</li>
+</ul>
+<p>6,358 of 6,440 planned scenes (98.7 %) were accepted. Per-task counts are in
+<a href="../task_counts/">Per-task counts</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
