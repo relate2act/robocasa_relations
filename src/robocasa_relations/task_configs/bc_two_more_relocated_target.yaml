@@ -1,0 +1,12 @@
+name: bc_two_more_relocated_target
+seed: 0
+scene_name: diverse_groceries_scene
+commands:
+- action: move
+  object: boxed_drink
+  relation: left_of
+  target: can
+- action: move
+  object: can
+  relation: in
+  target: bowl

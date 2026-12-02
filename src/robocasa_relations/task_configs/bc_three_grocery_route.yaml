@@ -1,0 +1,16 @@
+name: bc_three_grocery_route
+seed: 0
+scene_name: diverse_groceries_scene
+commands:
+- action: move
+  object: can
+  relation: in
+  target: bowl
+- action: move
+  object: canned_food
+  relation: right_of
+  target: bowl
+- action: move
+  object: boxed_drink
+  relation: behind
+  target: bowl

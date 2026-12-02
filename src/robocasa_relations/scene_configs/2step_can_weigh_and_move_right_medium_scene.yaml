@@ -1,0 +1,113 @@
+seed: null
+device: keyboard
+renderer: mjviewer
+render_camera: null
+show_walls: false
+scene:
+  environment: ConfiguredKitchen
+  layout_id: 48
+  style_id: 41
+robot:
+  type: PandaOmron
+  base_fixture: island_island_group_1
+  start_joints:
+  - -0.085558
+  - 0.231276
+  - -0.066809
+  - -1.315765
+  - 0.015312
+  - 1.546556
+  - 0.530547
+  controller: null
+  control_freq: 20
+workspace:
+  fixture: island_island_group_1
+  forward_range:
+  - 0.38
+  - 0.7874
+  lateral_range:
+  - -0.5
+  - 0.5
+  margin: 0.03
+  max_robot_radius: 0.82
+  random_placement_fraction: 1.0
+cameras:
+  width: 640
+  height: 480
+  depth: true
+  placements:
+  - name: robot_left
+    fixture: island_island_group_1
+    position:
+    - -1.0
+    - -0.12
+    - 0.98
+    look_at:
+    - 0.0
+    - -0.05
+    - 0.55
+    fovy: 38
+    roll: -7
+  - name: robot_right
+    fixture: island_island_group_1
+    position:
+    - 1.0
+    - -0.12
+    - 0.98
+    look_at:
+    - 0.0
+    - -0.05
+    - 0.55
+    fovy: 38
+    roll: 7
+  - name: robot_and_counter
+    fixture: island_island_group_1
+    position:
+    - 0.0
+    - 1.18
+    - 1.27
+    look_at:
+    - 0.0
+    - -0.35
+    - 0.58
+    fovy: 36
+objects:
+- name: digital_scale
+  type: digital_scale
+  style: 2
+  placement:
+    type: random
+- name: can
+  type: can
+  style: 5
+  placement:
+    type: relation
+    relative_to: digital_scale
+    relation:
+      type:
+      - left
+      - in_front_of
+      - behind
+      distance_range:
+      - 0.05
+      - 0.1
+      orthogonal_jitter_range:
+      - -0.03
+      - 0.03
+    absolute_quat:
+    - 0.7071068
+    - 0.0
+    - 0.0
+    - 0.7071068
+- name: bagged_food
+  type: bagged_food
+  style: 4
+  placement:
+    type: random
+    outside_workspace_margin: 0.1
+- name: flour_bag
+  type: flour_bag
+  style: 10
+  placement:
+    type: random
+    outside_workspace_margin: 0.1

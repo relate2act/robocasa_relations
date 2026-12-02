@@ -1,0 +1,12 @@
+name: bc_two_more_scale
+seed: 0
+scene_name: diverse_scale_scene
+commands:
+- action: move
+  object: can
+  relation: 'on'
+  target: digital_scale
+- action: move
+  object: can
+  relation: left_of
+  target: digital_scale

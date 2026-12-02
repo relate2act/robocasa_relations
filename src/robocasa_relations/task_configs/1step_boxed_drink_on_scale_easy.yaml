@@ -1,0 +1,8 @@
+name: 1step_boxed_drink_on_scale_easy
+seed: 0
+scene_name: 1step_boxed_drink_on_scale_easy_scene
+commands:
+- action: move
+  object: boxed_drink
+  relation: 'on'
+  target: digital_scale

@@ -1,0 +1,16 @@
+name: 3step_fruit_in_bowl_hard
+seed: 0
+scene_name: 3step_fruit_in_bowl_hard_scene
+commands:
+- action: move
+  object: avocado
+  relation: in
+  target: bowl
+- action: move
+  object: peach
+  relation: in
+  target: bowl
+- action: move
+  object: pear
+  relation: in
+  target: bowl

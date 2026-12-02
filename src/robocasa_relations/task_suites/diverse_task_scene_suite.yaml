@@ -1,0 +1,21 @@
+name: diverse_task_scene_suite
+tasks:
+  - {task: pack_and_arrange_snacks, tier: core}
+  - {task: arrange_snacks_around_basket, tier: stretch}
+  - {task: route_snacks_into_basket, tier: stretch}
+  - {task: sort_groceries_with_bowl, tier: core}
+  - {task: arrange_groceries_around_bowl, tier: core}
+  - {task: route_groceries_to_bowl, tier: core}
+  - {task: relocate_empty_bowl, tier: stretch}
+  - {task: serve_breakfast_on_tray, tier: core}
+  - {task: arrange_breakfast_around_tray, tier: core}
+  - {task: cycle_breakfast_servings, tier: stretch}
+  - {task: stage_breakfast_tray, tier: stretch}
+  - {task: pack_tupperware_and_arrange, tier: core}
+  - {task: arrange_pantry_around_tupperware, tier: core}
+  - {task: route_pantry_item_to_tupperware, tier: core}
+  - {task: relocate_empty_tupperware, tier: stretch}
+  - {task: weigh_two_items_in_sequence, tier: core}
+  - {task: arrange_items_around_scale, tier: core}
+  - {task: cycle_items_over_scale, tier: core}
+  - {task: rearrange_items_around_scale, tier: stretch}

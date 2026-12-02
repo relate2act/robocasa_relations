@@ -1,0 +1,6 @@
+name: put_can_in_bowl_then_stage_food
+seed: 0
+scene_name: scene.yaml
+commands:
+  - {action: move, object: can, relation: in, target: bowl}
+  - {action: move, object: canned_food, relation: right_of, target: bowl}

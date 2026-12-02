@@ -1,0 +1,16 @@
+name: 3step_milk_weigh_then_condiment_hard
+seed: 0
+scene_name: 3step_milk_weigh_then_condiment_hard_scene
+commands:
+- action: move
+  object: milk
+  relation: 'on'
+  target: digital_scale
+- action: move
+  object: milk
+  relation: left_of
+  target: digital_scale
+- action: move
+  object: condiment_bottle
+  relation: 'on'
+  target: digital_scale

@@ -1,0 +1,8 @@
+name: 1step_can_in_front_of_mug_medium
+seed: 0
+scene_name: 1step_can_in_front_of_mug_medium_scene
+commands:
+- action: move
+  object: can
+  relation: in_front_of
+  target: mug

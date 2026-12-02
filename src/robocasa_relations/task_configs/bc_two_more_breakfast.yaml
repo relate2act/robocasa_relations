@@ -1,0 +1,12 @@
+name: bc_two_more_breakfast
+seed: 0
+scene_name: diverse_breakfast_scene
+commands:
+- action: move
+  object: breakfast_can
+  relation: 'on'
+  target: tray
+- action: move
+  object: jam
+  relation: left_of
+  target: tray

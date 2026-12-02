@@ -1,0 +1,10 @@
+name: mobile_clear_mid_boxed_drink_left_of_bowl
+seed: 0
+scene_name: mobile_grocery_clear_midstation
+commands:
+- action: navigate
+  fixture: stack_08_island_group_1_1
+- action: move
+  object: boxed_drink
+  relation: left_of
+  target: bowl

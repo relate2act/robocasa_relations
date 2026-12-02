@@ -1,0 +1,12 @@
+name: language_route_groceries_to_bowl
+seed: 0
+scene_name: grocery_bowl_scene
+commands:
+  - {action: move, object: can, relation: in, target: bowl}
+  - {action: move, object: canned_food, relation: right_of, target: bowl}
+  - {action: move, object: boxed_drink, relation: behind, target: bowl}
+instructions:
+  - before_command: 0
+    text: Put the can in the bowl.
+  - before_command: 1
+    text: Put the canned food right of the bowl, then put the boxed drink behind it.

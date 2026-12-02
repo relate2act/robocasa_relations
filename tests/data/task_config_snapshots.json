@@ -1,0 +1,318 @@
+{
+  "1step_apple_in_basket_easy": {
+    "commands": [
+      {
+        "object": "apple",
+        "relation": "in",
+        "target": "basket"
+      }
+    ],
+    "instructions": [],
+    "name": "1step_apple_in_basket_easy",
+    "scene_config": {
+      "cameras": {
+        "depth": true,
+        "height": 480,
+        "placements": [
+          {
+            "fixture": "island_island_group_1",
+            "fovy": 38.0,
+            "look_at": [
+              0.0,
+              -0.05,
+              0.55
+            ],
+            "name": "robot_left",
+            "position": [
+              -1.0,
+              -0.12,
+              0.98
+            ],
+            "roll": -7.0
+          },
+          {
+            "fixture": "island_island_group_1",
+            "fovy": 38.0,
+            "look_at": [
+              0.0,
+              -0.05,
+              0.55
+            ],
+            "name": "robot_right",
+            "position": [
+              1.0,
+              -0.12,
+              0.98
+            ],
+            "roll": 7.0
+          },
+          {
+            "fixture": "island_island_group_1",
+            "fovy": 36.0,
+            "look_at": [
+              0.0,
+              -0.35,
+              0.58
+            ],
+            "name": "robot_and_counter",
+            "position": [
+              0.0,
+              1.18,
+              1.27
+            ],
+            "roll": 0.0
+          }
+        ],
+        "width": 640
+      },
+      "control_freq": 20,
+      "controller": null,
+      "device": "keyboard",
+      "environment": "ConfiguredKitchen",
+      "layout_id": 48,
+      "objects": [
+        {
+          "absolute_position": null,
+          "absolute_quat": [
+            0.7071068,
+            0.0,
+            0.0,
+            0.7071068
+          ],
+          "distance": null,
+          "distance_range": null,
+          "name": "basket",
+          "object_style": 6,
+          "object_type": "basket",
+          "orthogonal_jitter_range": null,
+          "outside_workspace_margin": null,
+          "random_placement": true,
+          "relation": null,
+          "relation_options": [],
+          "relative_to": null,
+          "relative_to_options": [],
+          "scale": null
+        },
+        {
+          "absolute_position": null,
+          "absolute_quat": [
+            0.7071068,
+            0.0,
+            0.0,
+            0.7071068
+          ],
+          "distance": null,
+          "distance_range": null,
+          "name": "apple",
+          "object_style": 22,
+          "object_type": "apple",
+          "orthogonal_jitter_range": null,
+          "outside_workspace_margin": null,
+          "random_placement": true,
+          "relation": null,
+          "relation_options": [],
+          "relative_to": null,
+          "relative_to_options": [],
+          "scale": null
+        }
+      ],
+      "render_camera": null,
+      "renderer": "mjviewer",
+      "robot": "PandaOmron",
+      "robot_base_fixture": "island_island_group_1",
+      "robot_start_joints": [
+        -0.085558,
+        0.231276,
+        -0.066809,
+        -1.315765,
+        0.015312,
+        1.546556,
+        0.530547
+      ],
+      "seed": 0,
+      "show_walls": false,
+      "style_id": 41,
+      "workspace": {
+        "fixture": "island_island_group_1",
+        "forward_range": [
+          0.38,
+          0.7874
+        ],
+        "lateral_range": [
+          -0.5,
+          0.5
+        ],
+        "margin": 0.03,
+        "max_robot_radius": 0.82,
+        "random_forward_placement_fraction": null,
+        "random_lateral_placement_fraction": null,
+        "random_placement_fraction": 1.0
+      }
+    },
+    "scene_name": "1step_apple_in_basket_easy_scene",
+    "seed": 0
+  },
+  "2step_can_weigh_and_move_right_easy": {
+    "commands": [
+      {
+        "object": "can",
+        "relation": "on",
+        "target": "digital_scale"
+      },
+      {
+        "object": "can",
+        "relation": "right_of",
+        "target": "digital_scale"
+      }
+    ],
+    "instructions": [],
+    "name": "2step_can_weigh_and_move_right_easy",
+    "scene_config": {
+      "cameras": {
+        "depth": true,
+        "height": 480,
+        "placements": [
+          {
+            "fixture": "island_island_group_1",
+            "fovy": 38.0,
+            "look_at": [
+              0.0,
+              -0.05,
+              0.55
+            ],
+            "name": "robot_left",
+            "position": [
+              -1.0,
+              -0.12,
+              0.98
+            ],
+            "roll": -7.0
+          },
+          {
+            "fixture": "island_island_group_1",
+            "fovy": 38.0,
+            "look_at": [
+              0.0,
+              -0.05,
+              0.55
+            ],
+            "name": "robot_right",
+            "position": [
+              1.0,
+              -0.12,
+              0.98
+            ],
+            "roll": 7.0
+          },
+          {
+            "fixture": "island_island_group_1",
+            "fovy": 36.0,
+            "look_at": [
+              0.0,
+              -0.35,
+              0.58
+            ],
+            "name": "robot_and_counter",
+            "position": [
+              0.0,
+              1.18,
+              1.27
+            ],
+            "roll": 0.0
+          }
+        ],
+        "width": 640
+      },
+      "control_freq": 20,
+      "controller": null,
+      "device": "keyboard",
+      "environment": "ConfiguredKitchen",
+      "layout_id": 48,
+      "objects": [
+        {
+          "absolute_position": null,
+          "absolute_quat": null,
+          "distance": null,
+          "distance_range": null,
+          "name": "digital_scale",
+          "object_style": 2,
+          "object_type": "digital_scale",
+          "orthogonal_jitter_range": null,
+          "outside_workspace_margin": null,
+          "random_placement": true,
+          "relation": null,
+          "relation_options": [],
+          "relative_to": null,
+          "relative_to_options": [],
+          "scale": null
+        },
+        {
+          "absolute_position": null,
+          "absolute_quat": [
+            0.7071068,
+            0.0,
+            0.0,
+            0.7071068
+          ],
+          "distance": null,
+          "distance_range": [
+            0.05,
+            0.1
+          ],
+          "name": "can",
+          "object_style": 5,
+          "object_type": "can",
+          "orthogonal_jitter_range": [
+            -0.03,
+            0.03
+          ],
+          "outside_workspace_margin": null,
+          "random_placement": false,
+          "relation": "left",
+          "relation_options": [
+            "left",
+            "in_front_of",
+            "behind"
+          ],
+          "relative_to": "digital_scale",
+          "relative_to_options": [],
+          "scale": null
+        }
+      ],
+      "render_camera": null,
+      "renderer": "mjviewer",
+      "robot": "PandaOmron",
+      "robot_base_fixture": "island_island_group_1",
+      "robot_start_joints": [
+        -0.085558,
+        0.231276,
+        -0.066809,
+        -1.315765,
+        0.015312,
+        1.546556,
+        0.530547
+      ],
+      "seed": 0,
+      "show_walls": false,
+      "style_id": 41,
+      "workspace": {
+        "fixture": "island_island_group_1",
+        "forward_range": [
+          0.38,
+          0.7874
+        ],
+        "lateral_range": [
+          -0.5,
+          0.5
+        ],
+        "margin": 0.03,
+        "max_robot_radius": 0.82,
+        "random_forward_placement_fraction": null,
+        "random_lateral_placement_fraction": null,
+        "random_placement_fraction": 1.0
+      }
+    },
+    "scene_name": "2step_can_weigh_and_move_right_easy_scene",
+    "seed": 0
+  }
+}

@@ -1,0 +1,8 @@
+name: rearrange_items_around_scale
+seed: 0
+scene_name: weighing_scale_scene
+commands:
+  - {action: move, object: boxed_drink, relation: "on", target: digital_scale}
+  - {action: move, object: boxed_drink, relation: right_of, target: digital_scale}
+  - {action: move, object: can, relation: in_front_of, target: digital_scale}
+  - {action: move, object: can, relation: left_of, target: digital_scale}

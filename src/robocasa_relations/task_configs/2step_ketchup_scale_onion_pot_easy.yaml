@@ -1,0 +1,12 @@
+name: 2step_ketchup_scale_onion_pot_easy
+seed: 0
+scene_name: 2step_ketchup_scale_onion_pot_easy_scene
+commands:
+- action: move
+  object: ketchup
+  relation: 'on'
+  target: digital_scale
+- action: move
+  object: onion
+  relation: in
+  target: pot

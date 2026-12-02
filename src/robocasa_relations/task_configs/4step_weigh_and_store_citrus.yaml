@@ -1,0 +1,20 @@
+name: 4step_weigh_and_store_citrus
+seed: 0
+scene_name: 4step_weigh_and_store_citrus_scene
+commands:
+- action: move
+  object: lemon
+  relation: 'on'
+  target: digital_scale
+- action: move
+  object: lemon
+  relation: in
+  target: bowl
+- action: move
+  object: orange
+  relation: 'on'
+  target: digital_scale
+- action: move
+  object: orange
+  relation: in
+  target: bowl

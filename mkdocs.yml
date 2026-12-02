@@ -1,0 +1,27 @@
+site_name: RoboCasa-Relations
+site_description: A benchmark of language-specified spatial relations for a mobile manipulator in many kitchens
+site_url: https://relate2act.github.io/robocasa_relations/
+docs_dir: docs
+exclude_docs: |
+  hf_dataset_card.md
+  hf_upload_plan.md
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+nav:
+  - Home: index.md
+  - Tasks: tasks.md
+  - Splits: splits.md
+  - Data format: data_format.md
+  - Replay and depth: replay.md
+  - Collection: collection.md
+  - Evaluation: evaluation.md
+  - Per-task counts: task_counts.md
+  - Citation: citation.md

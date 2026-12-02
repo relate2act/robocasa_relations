@@ -1,0 +1,16 @@
+name: 3step_unpack_groceries
+seed: 0
+scene_name: 3step_unpack_groceries_scene
+commands:
+- action: move
+  object: can
+  relation: 'on'
+  target: tray
+- action: move
+  object: mustard
+  relation: left_of
+  target: tray
+- action: move
+  object: ketchup
+  relation: right_of
+  target: tray

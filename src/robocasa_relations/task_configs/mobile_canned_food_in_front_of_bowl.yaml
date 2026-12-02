@@ -1,0 +1,10 @@
+name: mobile_canned_food_in_front_of_bowl
+seed: 0
+scene_name: mobile_grocery_station
+commands:
+- action: navigate
+  fixture: stack_09_island_group_1_1
+- action: move
+  object: canned_food
+  relation: in_front_of
+  target: bowl

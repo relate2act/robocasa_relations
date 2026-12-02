@@ -1,0 +1,8 @@
+name: 1step_apple_in_basket_easy
+seed: 0
+scene_name: 1step_apple_in_basket_easy_scene
+commands:
+- action: move
+  object: apple
+  relation: in
+  target: basket

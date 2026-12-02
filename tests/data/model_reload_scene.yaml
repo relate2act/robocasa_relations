@@ -1,0 +1,150 @@
+seed: 2000000
+device: keyboard
+renderer: mjviewer
+render_camera: null
+show_walls: false
+scene:
+  environment: ConfiguredKitchen
+  layout_id: 56
+  style_id: 20
+robot:
+  type: PandaOmron
+  base_fixture: island_island_group_1
+  start_joints:
+  - -0.107849
+  - -0.477824
+  - -0.083674
+  - -1.942342
+  - -0.038645
+  - 1.465959
+  - 0.494537
+  controller: null
+  control_freq: 20
+  base_offset: 0.79
+workspace:
+  fixture: island_island_group_1
+  forward_range:
+  - 0.38
+  - 0.7874
+  lateral_range:
+  - -0.5
+  - 0.5
+  margin: 0.03
+  max_robot_radius: 0.75
+  random_placement_fraction: 1.0
+cameras:
+  width: 640
+  height: 480
+  depth: true
+  placements:
+  - name: robot_left
+    fixture: island_island_group_1
+    position:
+    - -1.79
+    - -0.12
+    - 0.98
+    look_at:
+    - -0.79
+    - -0.05
+    - 0.55
+    fovy: 38.0
+    roll: -7.0
+  - name: robot_right
+    fixture: island_island_group_1
+    position:
+    - 0.20999999999999996
+    - -0.12
+    - 0.98
+    look_at:
+    - -0.79
+    - -0.05
+    - 0.55
+    fovy: 38.0
+    roll: 7.0
+  - name: robot_and_counter
+    fixture: island_island_group_1
+    position:
+    - -0.79
+    - 1.25
+    - 1.27
+    look_at:
+    - -0.79
+    - -0.2799999999999999
+    - 0.58
+    fovy: 36.0
+    roll: 0.0
+  - name: side_low
+    fixture: island_island_group_1
+    position:
+    - 0.3739999999999999
+    - -0.719
+    - 1.359
+    look_at:
+    - -0.788
+    - -0.364
+    - 0.41200000000000003
+    fovy: 45.0
+    roll: 0.0
+  robot_cameras:
+  - robot0_eye_in_hand
+objects:
+- name: teapot
+  type: teapot
+  style: 5
+  placement:
+    type: random
+- name: can
+  type: can
+  style: 5
+  placement:
+    type: relation
+    relative_to: teapot
+    relation:
+      type:
+      - left
+      - in_front_of
+      - behind
+      distance_range: &id001
+      - 0.05
+      - 0.1
+      orthogonal_jitter_range: &id002
+      - -0.1
+      - 0.1
+    absolute_quat:
+    - 0.7071068
+    - 0.0
+    - 0.0
+    - 0.7071068
+- name: boxed_drink
+  type: boxed_drink
+  style: 1
+  placement:
+    type: relation
+    relative_to: teapot
+    relation:
+      type:
+      - left
+      - behind
+      distance_range: *id001
+      orthogonal_jitter_range: *id002
+- name: mustard
+  type: mustard
+  style: 5
+  placement:
+    type: relation
+    relative_to: teapot
+    relation:
+      type:
+      - left
+      distance_range: *id001
+      orthogonal_jitter_range: *id002
+placement_commands:
+- object: can
+  relation: right_of
+  target: teapot
+- object: boxed_drink
+  relation: in_front_of
+  target: teapot
+- object: mustard
+  relation: in_front_of
+  target: teapot
